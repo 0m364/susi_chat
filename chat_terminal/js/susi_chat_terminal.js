@@ -317,7 +317,7 @@ async function llm(prompt, targethost = apihost, max_tokens = 400, temperature =
     }
     let terminalLine = document.createElement('div');
     terminalLine.classList.add('output');
-    terminalLine.innerHTML = `${marked.parse("[preparing answer...]")}`
+    terminalLine.innerHTML = DOMPurify.sanitize(marked.parse("[preparing answer...]"))
     terminal.appendChild(terminalLine);
     console.log('messages', chatHistory.getMessages());
     let fullOutputText = "";
@@ -340,7 +340,7 @@ async function llm(prompt, targethost = apihost, max_tokens = 400, temperature =
             stopTokens: stoptokens,
             onToken: (token) => {
                 fullOutputText = removeStringsFromEnd(fullOutputText + token, stringsToRemove);
-                terminalLine.innerHTML = `${marked.parse(fullOutputText, { sanitize: true })}`;
+                terminalLine.innerHTML = DOMPurify.sanitize(marked.parse(fullOutputText));
                 terminalLine.querySelectorAll('pre code').forEach((block) => {
                     if (!block.dataset.highlighted) {
                         hljs.highlightElement(block);
@@ -351,7 +351,7 @@ async function llm(prompt, targethost = apihost, max_tokens = 400, temperature =
             },
             onError: (line) => {
                 console.error('Error:', line);
-                terminalLine.innerHTML = `<i>${line}</i>`;
+                terminalLine.innerHTML = DOMPurify.sanitize(`<i>${line}</i>`);
             }
         });
         chatHistory.addAssistant(fullOutputText);
@@ -418,7 +418,7 @@ async function log(terminalText) {
                 return;
             }
 
-            terminalLine.innerHTML = `${marked.parse(fullOutputText, { sanitize: true })}`;
+            terminalLine.innerHTML = DOMPurify.sanitize(marked.parse(fullOutputText));
         }
         scrollToBottom();
     }, 50);
