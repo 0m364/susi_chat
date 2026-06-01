@@ -120,7 +120,7 @@ function createChatExecutor(deps) {
                 const line = document.createElement('div');
                 line.classList.add('output');
                 if (typeof marked !== 'undefined' && marked.parse) {
-                    line.innerHTML = `${marked.parse(text, { sanitize: true })}`;
+                    line.innerHTML = DOMPurify.sanitize(marked.parse(text));
                 } else {
                     line.textContent = text;
                 }
@@ -146,7 +146,7 @@ function createChatExecutor(deps) {
             const line = document.createElement('div');
             line.classList.add('output');
             if (typeof marked !== 'undefined' && marked.parse) {
-                line.innerHTML = `${marked.parse(content, { sanitize: true })}`;
+                line.innerHTML = DOMPurify.sanitize(marked.parse(content));
             } else {
                 line.textContent = content;
             }
